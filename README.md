@@ -2,7 +2,6 @@
 
 Survey Studio is a responsive web application that allows users to create, customize, and preview survey campaigns in real time. It provides a simple interface for managing survey content, configuring question styles, and interacting with a live mobile preview.
 
-## Live Demo
 
 ## Live Demo
 
