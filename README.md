@@ -1,107 +1,183 @@
 # Survey Studio — Survey Campaign Builder
 
-A responsive React application for building survey campaigns with a real-time, interactive mobile preview. Developed for AppVersal's Frontend Intern Assignment 02.
+Survey Studio is a responsive web application that allows users to create, customize, and preview survey campaigns in real time. It provides a simple interface for managing survey content, configuring question styles, and interacting with a live mobile preview.
+
+## Live Demo
+
+## Live Demo
+
+- Live Application: Coming Soon
+- GitHub Repository: https://github.com/Ayush0618singh/survey-campaign-builder
 
 ## Features
 
-- **Content editor:** dynamically generate question pages, edit titles and descriptions, add unlimited options, retain at least two options, toggle additional comments, set CTA text and configure conditional routing.
+### Content Configuration
 
-- **Thank-you page:** toggle visibility, upload PNG/JPG/JPEG/GIF or Lottie JSON media, configure copy, CTA and optional HTTP(S) redirect.
+- Dynamically create and manage survey questions.
+- Edit question titles and descriptions.
+- Add and remove answer options.
+- Maintain a minimum of two options per question.
+- Enable or disable additional comments.
+- Customize submit button text.
+- Configure conditional navigation based on selected answers.
 
-- **Styling editor:** appearance, separate corner radii, backdrop and display delay; question title/subtitle typography and margins; four option layouts; selected/unselected option styling; comment input; CTA and cross-button customization; thank-you typography, media dimensions and CTA styling.
+### Styling Configuration
 
-- **Live mobile preview:** changes render immediately. Select answers, enter comments, follow conditions, advance through pages, dismiss or restart the survey, and test a configured display delay.
+- Customize background colors and corner radius.
+- Configure font family, size, weight, style, and alignment.
+- Adjust margins, spacing, and option dimensions.
+- Choose between radio, checkbox, filled, and alternative option layouts.
+- Customize selected and unselected options.
+- Style CTA buttons and additional comment fields.
+- Customize the close button and upload a custom close icon.
+- Configure backdrop color, opacity, and display delay.
 
-- Accessible labeled controls, keyboard interaction, responsive editor layout, and reusable React components.
-- Viewport-fitted mobile device preview, actual-size inspection mode, direct page navigation and independent editor scrolling.
-- Editing or opening a question/thank-you section automatically switches the preview to the relevant page. Small screens have a dedicated Edit/Preview switch.
+### Thank You Page
 
-## Tech stack
+- Enable or disable the thank you page.
+- Customize the title, description, and CTA button.
+- Upload PNG, JPG, JPEG, GIF, and Lottie JSON animations.
+- Adjust media dimensions and styling.
+- Configure optional URL redirection.
 
-React, JavaScript, Vite, CSS, Lucide React, Lottie React.
+### Live Mobile Preview
 
-## Getting started
+- Instantly reflects changes made in the Content and Styling tabs.
+- Supports interactive answer selection and survey navigation.
+- Displays additional comments and conditional redirects.
+- Automatically switches to the question being edited.
+- Supports direct page navigation and survey restart.
+- Provides Fit Screen and Actual Size preview modes.
+- Responsive interface for desktop and mobile devices.
 
-Prerequisites: Node.js 20.19+ or 22.12+ and npm (Node.js 24 supported).
+## Tech Stack
 
-```bash
-npm install
-npm run dev
-```
+| Technology | Purpose |
+|------------|---------|
+| React.js | User interface and component management |
+| JavaScript | Application logic |
+| Vite | Development server and production build |
+| CSS | Styling and responsive layouts |
+| Lucide React | UI icons |
+| Lottie React | Animation rendering |
+| Vercel | Application hosting |
 
-Open the local address shown by Vite, usually http://localhost:5173.
-
-### Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Project structure
+## Project Structure
 
 ```text
 survey-campaign-builder/
 ├── src/
 │   ├── components/
-│   │   ├── ContentEditor.jsx   # Dynamic survey forms
-│   │   ├── Controls.jsx        # Reusable form controls
-│   │   ├── StyleEditor.jsx    # Styling configuration
-│   │   └── MobilePreview.jsx  # Interactive mobile renderer
-│   ├── App.jsx                # Layout and shared React state
-│   ├── config.js              # Initial state, factories, media and CSS helpers
-│   ├── index.css              # Responsive design
-│   └── main.jsx               # Application entry point
+│   │   ├── ContentEditor.jsx
+│   │   ├── Controls.jsx
+│   │   ├── StyleEditor.jsx
+│   │   └── MobilePreview.jsx
+│   ├── App.jsx
+│   ├── config.js
+│   ├── index.css
+│   └── main.jsx
 ├── tests/
-│   └── smoke.py               # Optional browser smoke test
+│   └── smoke.py
 ├── index.html
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
+├── .gitignore
 └── README.md
 ```
 
-## Architecture
+## Installation and Setup
 
-The editor configuration is stored in a single React state object. Updates use immutable state changes; content and styling controls share the same configuration as the preview. A separate local preview state tracks answers, comments and survey progress. Shared control components keep editor forms consistent and reduce duplication.
+### Prerequisites
 
-The condition editor supports forward navigation to later questions or the finish screen. If several conditions match, the first match is used. The preview supports a display-delay test without slowing down live editing.
+- Node.js 20.19+ or 22.12+
+- npm
+- Git
 
-This is a frontend-only assignment: configuration and survey responses are held in memory, and refreshing resets them. Uploaded media is held locally in the browser (up to 10 MB per file), not sent to a server. Lottie media uses the JSON animation format.
-
-## Manual verification
-
-1. Change the number of pages from two to three: Question 3 appears.
-2. Edit a question title/description, add an option and remove it: preview updates immediately.
-3. Enable comments and enter a comment. Select an answer and continue.
-4. Add a condition targeting the finish screen and verify the redirect.
-5. Enable the thank-you page, preview it, upload media and change its title/CTA.
-6. Change appearance, typography, option styles, radius, margins, backdrop and cross-button settings.
-7. Switch to checkbox layout and select multiple options.
-8. Configure display delay and click the Test delay button. Restart and verify completion.
-9. Resize to a compact laptop viewport: the phone and navigation remain visible while the editor scrolls independently. Test the Actual size/Fit screen control and direct page navigation.
-10. On a narrow viewport, use Edit/Preview to switch workspaces.
-11. Build using npm run build and test the deployed URL on desktop/mobile.
-
-Optional browser smoke test (requires Python, Playwright, and a running Vite development server):
+### 1. Clone the repository
 
 ```bash
-pip install playwright
-playwright install chromium
-python tests/smoke.py
+git clone https://github.com/Ayush0618singh/survey-campaign-builder.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd survey-campaign-builder
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the following URL in your browser:
+
+```text
+http://localhost:5173
+```
+
+## How It Works
+
+The application is divided into three main sections: Content Editor, Styling Editor, and Live Mobile Preview.
+
+React state is used to manage survey configuration and synchronize changes between the editors and the preview. Whenever a user updates a question, option, or styling property, the mobile preview reflects the change immediately without requiring a page refresh.
+
+Reusable components are used for form fields and styling controls to keep the application organized and maintainable.
+
+The preview maintains separate state for selected answers, comments, and survey navigation.
+
+## Testing
+
+The application has been tested for the following functionalities:
+
+- Dynamic question creation and removal.
+- Adding and deleting survey options.
+- Real-time content and styling updates.
+- Additional comments and conditional navigation.
+- Thank you page and media uploads.
+- Multiple answer selection in checkbox mode.
+- Display delay and survey restart.
+- Responsive layout and mobile preview navigation.
+
+An optional automated browser smoke test is available in the `tests` directory using Playwright.
+
+## Production Build
+
+To create a production build, run:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
 ```
 
 ## Deployment
 
-1. Push the repository to GitHub.
-2. Import the repository in Vercel.
-3. Select the Vite framework preset.
-4. Build command: `npm run build`.
-5. Output directory: `dist`.
-6. Deploy, then replace the placeholder below with the deployment URL.
+The application can be deployed on Vercel using the following configuration:
 
-**Live demo:** [Add your deployed Vercel URL here]
+- Framework: Vite
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+## Current Scope
+
+Survey Studio is a frontend-only application. Survey configuration and responses are managed using React state, and uploaded media remains within the browser during the session. No backend or database is required to run the application.
 
 ## Author
 
-Ayush Kumar Singh
+**Ayush Kumar Singh**
+
+- GitHub: https://github.com/Ayush0618singh
+- LinkedIn: https://www.linkedin.com/in/ayush-singh0618
